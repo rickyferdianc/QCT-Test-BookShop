@@ -1,21 +1,31 @@
-﻿using Microsoft.Owin;
-using Owin;
-
-[assembly: OwinStartup(typeof(Bookstore.Web.Startup))]
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace Bookstore.Web
 {
+    public static class LoggingSetup
+    {
+        public static void ConfigureLogging()
+        {
+            // Implement logging configuration
+        }
+    }
+
     public class Startup
     {
-        public void Configuration(IAppBuilder app)
+        public void ConfigureServices(IServiceCollection services)
         {
             LoggingSetup.ConfigureLogging();
 
-            ConfigurationSetup.ConfigureConfiguration();
+            // ConfigurationSetup.ConfigureConfiguration();
+        }
 
-            DependencyInjectionSetup.ConfigureDependencyInjection(app);
+        public void Configure(IApplicationBuilder app, IHostEnvironment env)
+        {
+            // DependencyInjectionSetup.ConfigureDependencyInjection(app);
 
-            AuthenticationConfig.ConfigureAuthentication(app);
+            // AuthenticationConfig.ConfigureAuthentication(app);
         }
     }
 }
